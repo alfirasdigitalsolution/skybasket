@@ -1,0 +1,20 @@
+{
+  "name": "sky-basket",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sky Basket – Online Supermarket & Grocery Delivery Platform",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:build": "vite build && node scripts/verify-build.mjs",
+    "deploy:pages": "npm run test:build && npx wrangler pages deploy dist --project-name sky-basket"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

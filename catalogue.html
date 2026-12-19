@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalogue – Sky Basket Online Supermarket</title>
+    <meta
+      name="description"
+      content="Browse all 14 supermarket categories at Sky Basket. Filter by price, stock availability, and rating."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/css/variables.css" />
+    <link rel="stylesheet" href="/src/css/reset.css" />
+    <link rel="stylesheet" href="/src/css/global.css" />
+    <link rel="stylesheet" href="/src/css/home.css" />
+    <link rel="stylesheet" href="/src/css/catalogue.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <section class="catalogue-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Catalogue</span>
+        </nav>
+        <h1 class="section-title" style="font-size:var(--text-3xl);">Supermarket Catalogue</h1>
+        <p class="section-subtitle">
+          Browse fresh groceries across all 14 departments with instant search and filtering.
+        </p>
+      </div>
+    </section>
+
+    <main class="container catalogue-layout">
+      <!-- Filter Sidebar -->
+      <aside class="filter-sidebar" aria-label="Product filters">
+        <div class="filter-header">
+          <h2 style="font-size:var(--text-base);font-weight:800;">Filters</h2>
+          <button type="button" id="reset-filters-btn" style="font-size:var(--text-xs);font-weight:700;color:var(--color-primary-600);">
+            Reset All
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group-title">Categories</h3>
+          <div class="category-filter-list" id="category-filter-list"></div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group-title">Max Price</h3>
+          <input type="range" id="price-range" class="price-range-input" min="5" max="60" value="60" step="1" />
+          <div class="price-range-labels">
+            <span>AED 5</span>
+            <strong id="price-range-value">AED 60</strong>
+          </div>
+        </div>
+
+        <div class="filter-group" style="margin-bottom:0;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="in-stock-only" />
+            <span>In stock only</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Products Area -->
+      <section>
+        <div class="catalogue-toolbar">
+          <div class="catalogue-search-box">
+            <label for="catalogue-search" class="sr-only">Search catalogue</label>
+            <input type="search" id="catalogue-search" placeholder="Filter by product name or description..." />
+          </div>
+
+          <label for="catalogue-sort" class="sr-only">Sort products</label>
+          <select id="catalogue-sort" class="catalogue-sort-select">
+            <option value="popular">Sort: Popularity</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+
+        <p id="results-meta" class="results-meta">Loading products...</p>
+        <div id="catalogue-products-grid" class="products-grid"></div>
+      </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close product details">✕</button>
+        <div class="modal-image-wrap">
+          <img id="modal-img" src="" alt="" />
+        </div>
+        <div class="modal-body">
+          <span id="modal-category" class="product-category"></span>
+          <h2 id="modal-title" style="font-size:var(--text-2xl);font-weight:800;line-height:1.2;"></h2>
+          <p id="modal-unit" style="font-size:var(--text-sm);color:var(--text-muted);"></p>
+          <span id="modal-stock" class="badge badge-green" style="width:fit-content;"></span>
+          <p id="modal-desc" style="font-size:var(--text-sm);color:var(--text-secondary);line-height:1.6;"></p>
+
+          <div style="margin-top:auto;padding-top:var(--space-4);border-top:1px solid var(--border-light);">
+            <div style="font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-3);" id="modal-price"></div>
+            <div style="display:flex;align-items:center;gap:var(--space-3);">
+              <div class="qty-picker">
+                <button type="button" id="modal-qty-dec" aria-label="Decrease quantity">-</button>
+                <input type="number" id="modal-qty" value="1" min="1" aria-label="Quantity" />
+                <button type="button" id="modal-qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" id="modal-add-btn" class="btn btn-primary" style="flex:1;">
+                Add to Basket
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="site-footer"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/src/js/pages/catalogue.js"></script>
+  </body>
+</html>

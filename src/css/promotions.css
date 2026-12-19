@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Sky Basket – Promotions, Coupons, BOGO & Loyalty Rewards Styles
+   ========================================================================== */
+
+.promo-hero {
+  background: linear-gradient(125deg, var(--color-primary-800), var(--color-primary-600));
+  color: var(--color-white);
+  padding-block: var(--space-10);
+}
+
+.loyalty-card {
+  background: linear-gradient(135deg, #064e3b, #15803d);
+  color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .loyalty-card {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.loyalty-points-value {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-primary-200);
+}
+
+.coupons-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .coupons-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.coupon-ticket {
+  background-color: var(--color-white);
+  border: 1.5px dashed var(--color-primary-400);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-xs);
+}
+
+.coupon-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-primary-50);
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-md);
+  margin-top: auto;
+}
+
+.coupon-code-text {
+  font-family: monospace;
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--color-primary-800);
+  letter-spacing: 0.05em;
+}
+
+.bogo-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .bogo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.seasonal-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .seasonal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.seasonal-card {
+  background: linear-gradient(135deg, var(--color-primary-50), var(--color-white));
+  border: 1px solid var(--color-primary-200);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

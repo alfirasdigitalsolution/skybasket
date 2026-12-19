@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Sky Basket – Product Catalogue, Filters & Detail Modal Styles
+   ========================================================================== */
+
+.catalogue-hero {
+  background: linear-gradient(125deg, var(--color-primary-50), var(--color-white));
+  border-bottom: 1px solid var(--border-light);
+  padding-block: var(--space-8);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary-600);
+}
+
+.catalogue-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  padding-block: var(--space-8);
+}
+
+@media (min-width: 960px) {
+  .catalogue-layout {
+    grid-template-columns: 270px 1fr;
+    align-items: start;
+  }
+}
+
+/* Filter Sidebar */
+.filter-sidebar {
+  background-color: var(--color-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-xs);
+  position: sticky;
+  top: calc(var(--header-height) + 60px);
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.filter-group {
+  margin-bottom: var(--space-5);
+}
+
+.filter-group-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: var(--space-3);
+}
+
+.category-filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.category-filter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.category-filter-item:hover {
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+.category-filter-item.active {
+  background-color: var(--color-primary-500);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.price-range-input {
+  width: 100%;
+  accent-color: var(--color-primary-500);
+}
+
+.price-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-gray-700);
+  cursor: pointer;
+}
+
+/* Catalogue Toolbar */
+.catalogue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background-color: var(--color-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.catalogue-search-box {
+  flex: 1;
+  min-width: 220px;
+}
+
+.catalogue-search-box input {
+  width: 100%;
+  height: 40px;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background-color: var(--color-gray-50);
+  font-size: var(--text-sm);
+}
+
+.catalogue-search-box input:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  background-color: var(--color-white);
+}
+
+.catalogue-sort-select {
+  height: 40px;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.results-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* Out of Stock State */
+.stock-tag-out {
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-700);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+  background-color: var(--color-white);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+/* Product Detail Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 780px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 700px) {
+  .modal-card {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.modal-image-wrap {
+  background-color: var(--color-gray-100);
+  min-height: 260px;
+}
+
+.modal-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-gray-800);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.qty-picker {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.qty-picker button {
+  width: 34px;
+  height: 34px;
+  font-weight: 700;
+  background-color: var(--color-gray-50);
+}
+
+.qty-picker input {
+  width: 46px;
+  height: 34px;
+  text-align: center;
+  border: none;
+  font-weight: 600;
+}

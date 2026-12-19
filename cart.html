@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart & Checkout – Sky Basket</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/css/variables.css" />
+    <link rel="stylesheet" href="/src/css/reset.css" />
+    <link rel="stylesheet" href="/src/css/global.css" />
+    <link rel="stylesheet" href="/src/css/home.css" />
+    <link rel="stylesheet" href="/src/css/catalogue.css" />
+    <link rel="stylesheet" href="/src/css/cart.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <section class="cart-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Cart & Checkout</span>
+        </nav>
+        <h1 class="section-title" style="font-size:var(--text-3xl);">Your Basket & Checkout</h1>
+        <p class="section-subtitle">
+          Review items, apply discount coupons, schedule delivery slots, and place your order.
+        </p>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Empty Cart State -->
+      <section id="cart-empty-view" class="empty-state" style="margin-block:var(--space-10);" hidden>
+        <p style="font-size:2.5rem;margin-bottom:0.5rem;">🧺</p>
+        <h2 style="font-size:var(--text-2xl);font-weight:800;margin-bottom:0.5rem;">Your Sky Basket is empty</h2>
+        <p style="color:var(--text-secondary);margin-bottom:1.25rem;">
+          Explore fresh produce, dairy, bakery, and household essentials to start shopping.
+        </p>
+        <a href="catalogue.html" class="btn btn-primary">Browse Catalogue</a>
+      </section>
+
+      <!-- Active Cart & Checkout -->
+      <section id="cart-main-view" class="cart-layout" hidden>
+        <div>
+          <!-- Free Delivery Meter -->
+          <div class="delivery-meter">
+            <div id="delivery-meter-text" class="delivery-meter-text"></div>
+            <div class="meter-track">
+              <div id="delivery-meter-fill" class="meter-fill" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <!-- Cart Items -->
+          <div class="cart-items-card" id="cart-items-list"></div>
+
+          <!-- Checkout Form -->
+          <div class="checkout-card">
+            <h2 style="font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-4);">
+              Delivery & Payment Details
+            </h2>
+            <form id="checkout-form" class="form-grid">
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="cust-name">Full Name *</label>
+                  <input id="cust-name" type="text" required placeholder="e.g. Tariq Al Mansoori" />
+                </div>
+                <div class="form-field">
+                  <label for="cust-phone">Mobile Number *</label>
+                  <input id="cust-phone" type="tel" required placeholder="+971 50 000 0000" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="cust-email">Email Address</label>
+                <input id="cust-email" type="email" placeholder="you@example.com" />
+              </div>
+
+              <div class="form-field">
+                <label for="cust-address">Delivery Address *</label>
+                <textarea id="cust-address" rows="2" required placeholder="Building, Apartment/Villa, Street, Area"></textarea>
+              </div>
+
+              <!-- Phase 6: Delivery Scheduling Module -->
+              <div class="scheduling-box">
+                <h3 style="font-size:var(--text-base);font-weight:800;color:var(--color-primary-800);">
+                  🚚 Delivery Scheduling & Zone
+                </h3>
+
+                <div class="form-field">
+                  <label for="delivery-zone">Delivery Zone *</label>
+                  <select id="delivery-zone" required></select>
+                </div>
+
+                <div>
+                  <label style="font-size:var(--text-xs);font-weight:700;color:var(--color-gray-700);display:block;margin-bottom:0.35rem;">
+                    Delivery Type
+                  </label>
+                  <div class="delivery-mode-toggle">
+                    <button type="button" class="mode-btn active" id="mode-same-day">⚡ Same-Day</button>
+                    <button type="button" class="mode-btn" id="mode-scheduled">📅 Scheduled</button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="delivery-date">Select Date *</label>
+                  <select id="delivery-date" required></select>
+                </div>
+
+                <div>
+                  <label style="font-size:var(--text-xs);font-weight:700;color:var(--color-gray-700);display:block;margin-bottom:0.35rem;">
+                    Available Time Slots *
+                  </label>
+                  <div id="delivery-slots-grid" class="slots-grid"></div>
+                </div>
+
+                <div class="form-field">
+                  <label for="delivery-instructions">Delivery Instructions (Optional)</label>
+                  <input id="delivery-instructions" type="text" placeholder="Gate code, call on arrival, leave at door..." />
+                </div>
+              </div>
+
+              <div>
+                <label style="font-size:var(--text-xs);font-weight:700;color:var(--color-gray-700);">
+                  Payment Method *
+                </label>
+                <div class="payment-options">
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="card" checked />
+                    <span>💳 Credit / Debit Card</span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="apple_pay" />
+                    <span> Apple Pay</span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="google_pay" />
+                    <span>G Google Pay</span>
+                  </label>
+                </div>
+                <p class="payment-note">
+                  <strong>Security Notice:</strong> Online payment methods (Card, Apple Pay, Google Pay) are prepared for gateway integration. No real payment is charged in demo mode.
+                </p>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;padding:0.85rem;font-size:var(--text-base);">
+                Place Order
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="summary-card" aria-label="Order summary">
+          <h2 style="font-size:var(--text-lg);font-weight:800;margin-bottom:var(--space-4);">Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="summary-subtotal">AED 0.00</strong>
+          </div>
+          <div class="summary-row" id="summary-discount-row" hidden>
+            <span style="color:var(--color-primary-700);">Coupon Discount</span>
+            <strong id="summary-discount" style="color:var(--color-primary-700);">-AED 0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span id="summary-delivery-label">Delivery Fee</span>
+            <strong id="summary-delivery">AED 10.00</strong>
+          </div>
+
+          <div id="applied-coupon-chip" class="coupon-applied" hidden>
+            <span id="applied-coupon-label"></span>
+            <button type="button" id="remove-coupon-btn" style="color:var(--color-accent-red);font-weight:700;">✕</button>
+          </div>
+
+          <form id="coupon-form" class="coupon-row">
+            <label for="coupon-input" class="sr-only">Coupon code</label>
+            <input id="coupon-input" type="text" placeholder="Code (FRESH15, SAVE10, FREEDEL)" />
+            <button type="submit" class="btn btn-secondary">Apply</button>
+          </form>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summary-total">AED 0.00</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Order Confirmation -->
+      <section id="order-confirmation-view" class="confirmation-card" hidden>
+        <p style="font-size:3rem;margin-bottom:0.5rem;">✅</p>
+        <h2 style="font-size:var(--text-2xl);font-weight:800;color:var(--color-primary-800);margin-bottom:0.5rem;">
+          Order Received!
+        </h2>
+        <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-5);">
+          Reference: <strong id="conf-order-id"></strong>
+        </p>
+
+        <div style="text-align:left;background:var(--color-gray-50);padding:var(--space-4);border-radius:var(--radius-md);margin-bottom:var(--space-5);font-size:var(--text-sm);display:grid;gap:0.4rem;">
+          <div><strong>Status:</strong> <span id="conf-status"></span></div>
+          <div><strong>Delivery Window:</strong> <span id="conf-delivery"></span></div>
+          <div><strong>Zone:</strong> <span id="conf-zone"></span></div>
+          <div><strong>Total:</strong> <span id="conf-total"></span></div>
+        </div>
+
+        <p id="conf-payment-note" style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-6);"></p>
+        <a href="catalogue.html" class="btn btn-primary">Continue Shopping</a>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/src/js/pages/cart.js"></script>
+  </body>
+</html>

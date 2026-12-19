@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard – Sky Basket</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/css/variables.css" />
+    <link rel="stylesheet" href="/src/css/reset.css" />
+    <link rel="stylesheet" href="/src/css/global.css" />
+    <link rel="stylesheet" href="/src/css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <!-- Admin Login Gate -->
+    <div id="admin-login-screen" class="admin-login-screen">
+      <div class="admin-login-card">
+        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem;">
+          <span style="width:36px;height:36px;border-radius:10px;background:var(--color-primary-500);color:#fff;display:grid;place-items:center;">🛒</span>
+          <h1 style="font-size:1.25rem;font-weight:800;">Sky Basket Admin</h1>
+        </div>
+        <p style="font-size:var(--text-sm);color:var(--text-secondary);margin-bottom:1.25rem;">
+          Demo mode login — enter any email & password. Protected by Supabase Auth + RLS in Phase 9.
+        </p>
+        <form id="admin-login-form" class="admin-form-grid">
+          <div class="admin-field">
+            <label for="admin-email">Admin Email</label>
+            <input id="admin-email" type="email" required placeholder="admin@skybasket.example" />
+          </div>
+          <div class="admin-field">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" type="password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Dashboard</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Shell -->
+    <div id="admin-shell" class="admin-shell" hidden>
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <span>🛒</span>
+          <span>Sky Basket</span>
+        </div>
+        <nav class="admin-nav">
+          <button type="button" class="admin-nav-btn active" data-section="overview">📊 Sales Overview</button>
+          <button type="button" class="admin-nav-btn" data-section="products">📦 Products & Stock</button>
+          <button type="button" class="admin-nav-btn" data-section="orders">🧾 Order Management</button>
+          <button type="button" class="admin-nav-btn" data-section="settings">⚙️ Website Settings</button>
+          <a href="../index.html" class="admin-nav-btn" style="margin-top:1rem;">↗ View Storefront</a>
+          <button type="button" class="admin-nav-btn" id="admin-logout-btn" style="color:#fca5a5;">↩ Sign Out</button>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <h1 id="admin-page-title" class="section-title">Sales Overview</h1>
+          <span class="badge badge-green">Demo Admin Mode</span>
+        </header>
+
+        <!-- Overview -->
+        <section class="admin-section-view" data-view="overview">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Revenue</div>
+              <div id="kpi-revenue" class="kpi-value">AED 0.00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Orders</div>
+              <div id="kpi-orders" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active Products</div>
+              <div id="kpi-products" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Low Stock Alerts</div>
+              <div id="kpi-low-stock" class="kpi-value" style="color:var(--color-accent-red);">0</div>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <h2 style="font-size:var(--text-base);font-weight:800;margin-bottom:var(--space-3);">Inventory Stock Alerts</h2>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-alerts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Products CRUD -->
+        <section class="admin-section-view" data-view="products" hidden>
+          <div class="admin-panel">
+            <h2 style="font-size:var(--text-base);font-weight:800;margin-bottom:var(--space-4);">Add / Edit Product</h2>
+            <form id="product-form" class="admin-form-grid">
+              <input type="hidden" id="prod-id" />
+              <div class="admin-form-grid admin-form-grid-2">
+                <div class="admin-field">
+                  <label for="prod-name">Product Name *</label>
+                  <input id="prod-name" type="text" required placeholder="e.g. Organic Green Apples" />
+                </div>
+                <div class="admin-field">
+                  <label for="prod-category">Category *</label>
+                  <select id="prod-category" required></select>
+                </div>
+              </div>
+              <div class="admin-form-grid admin-form-grid-2">
+                <div class="admin-field">
+                  <label for="prod-unit">Unit / Weight</label>
+                  <input id="prod-unit" type="text" placeholder="1kg Pack" />
+                </div>
+                <div class="admin-field">
+                  <label for="prod-price">Price (AED) *</label>
+                  <input id="prod-price" type="number" step="0.01" min="0" required />
+                </div>
+              </div>
+              <div class="admin-form-grid admin-form-grid-2">
+                <div class="admin-field">
+                  <label for="prod-stock">Stock Quantity *</label>
+                  <input id="prod-stock" type="number" min="0" required />
+                </div>
+                <div style="display:flex;align-items:flex-end;">
+                  <button type="submit" class="btn btn-primary" id="prod-submit-btn">Add Product</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-panel">
+            <h2 style="font-size:var(--text-base);font-weight:800;margin-bottom:var(--space-3);">All Products</h2>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="products-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Order Management -->
+        <section class="admin-section-view" data-view="orders" hidden>
+          <div class="admin-panel">
+            <h2 style="font-size:var(--text-base);font-weight:800;margin-bottom:var(--space-3);">Customer Orders</h2>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="admin-section-view" data-view="settings" hidden>
+          <div class="admin-panel" style="max-width:560px;">
+            <h2 style="font-size:var(--text-base);font-weight:800;margin-bottom:var(--space-4);">Store Configuration</h2>
+            <form id="settings-form" class="admin-form-grid">
+              <div class="admin-field">
+                <label for="set-store-name">Store Name</label>
+                <input id="set-store-name" type="text" required />
+              </div>
+              <div class="admin-field">
+                <label for="set-currency">Default Currency</label>
+                <input id="set-currency" type="text" required />
+              </div>
+              <div class="admin-field">
+                <label for="set-free-threshold">Free Delivery Threshold</label>
+                <input id="set-free-threshold" type="number" min="0" required />
+              </div>
+              <div class="admin-field">
+                <label for="set-delivery-fee">Standard Delivery Fee</label>
+                <input id="set-delivery-fee" type="number" min="0" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:fit-content;">Save Settings</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <script type="module" src="/src/js/pages/admin.js"></script>
+  </body>
+</html>

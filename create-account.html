@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account – Sky Basket</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/css/variables.css" />
+    <link rel="stylesheet" href="/src/css/reset.css" />
+    <link rel="stylesheet" href="/src/css/global.css" />
+    <link rel="stylesheet" href="/src/css/home.css" />
+    <link rel="stylesheet" href="/src/css/cart.css" />
+    <link rel="stylesheet" href="/src/css/account.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main class="container auth-page">
+      <section class="auth-wrapper">
+        <div class="auth-heading">
+          <h1>Create your account</h1>
+          <p>Join Sky Basket for a fresher, easier way to shop.</p>
+        </div>
+
+        <form id="register-form" class="form-grid">
+          <div class="form-field">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" required autocomplete="name" placeholder="Full Name" />
+          </div>
+          <div class="form-field">
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-field">
+            <label for="reg-phone">Phone Number</label>
+            <input id="reg-phone" type="tel" autocomplete="tel" placeholder="+971 50 000 0000" />
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-field">
+              <label for="reg-city">City / Emirate</label>
+              <input id="reg-city" type="text" required autocomplete="address-level2" placeholder="Sharjah" />
+            </div>
+            <div class="form-field">
+              <label for="reg-street">Street</label>
+              <input id="reg-street" type="text" required autocomplete="address-line1" placeholder="Street name or number" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="reg-flat-house">Flat / House No.</label>
+            <input id="reg-flat-house" type="text" required autocomplete="address-line2" placeholder="Flat 12 or House 24" />
+          </div>
+          <div class="form-field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="password-requirement" placeholder="At least 8 characters" />
+            <span id="password-requirement" class="password-hint">Use at least 8 characters.</span>
+          </div>
+          <div class="form-field">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <input id="reg-confirm-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter your password again" />
+          </div>
+          <label class="password-visibility-toggle">
+            <input id="show-passwords" type="checkbox" />
+            <span>Show passwords</span>
+          </label>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+
+        <p class="auth-alt-link">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/src/js/pages/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account – Sky Basket</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/css/variables.css" />
+    <link rel="stylesheet" href="/src/css/reset.css" />
+    <link rel="stylesheet" href="/src/css/global.css" />
+    <link rel="stylesheet" href="/src/css/home.css" />
+    <link rel="stylesheet" href="/src/css/catalogue.css" />
+    <link rel="stylesheet" href="/src/css/cart.css" />
+    <link rel="stylesheet" href="/src/css/account.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <section class="account-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>My Account</span>
+        </nav>
+        <h1 class="section-title" style="font-size:var(--text-3xl);">Customer Account</h1>
+        <p class="section-subtitle">Manage your profile, saved delivery addresses, wishlist, and previous orders.</p>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Authenticated Dashboard View -->
+      <section id="dashboard-view" class="account-layout" hidden>
+        <aside class="account-sidebar">
+          <div class="account-user-chip">
+            <div class="user-avatar" id="sidebar-user-avatar">U</div>
+            <div style="overflow:hidden;">
+              <div id="sidebar-user-name" style="font-weight:700;font-size:var(--text-sm);"></div>
+              <div id="sidebar-user-email" style="font-size:var(--text-xs);color:var(--text-muted);text-overflow:ellipsis;overflow:hidden;"></div>
+            </div>
+          </div>
+
+          <nav class="account-nav" aria-label="Account sections">
+            <button type="button" class="account-nav-btn active" data-tab="profile">👤 Profile</button>
+            <button type="button" class="account-nav-btn" data-tab="addresses">📍 Saved Addresses</button>
+            <button type="button" class="account-nav-btn" data-tab="wishlist">❤️ Wishlist</button>
+            <button type="button" class="account-nav-btn" data-tab="orders">📦 Order History</button>
+            <button type="button" class="account-nav-btn" id="logout-btn" style="color:var(--color-accent-red);margin-top:0.5rem;">
+              ↩ Sign Out
+            </button>
+          </nav>
+        </aside>
+
+        <div>
+          <!-- Profile Tab -->
+          <div class="account-panel account-tab-panel" data-panel="profile">
+            <h2 style="font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-4);">Profile Details</h2>
+            <form id="profile-form" class="form-grid" style="max-width:480px;">
+              <div class="form-field">
+                <label for="prof-name">Full Name</label>
+                <input id="prof-name" type="text" required />
+              </div>
+              <div class="form-field">
+                <label for="prof-email">Email Address</label>
+                <input id="prof-email" type="email" required />
+              </div>
+              <div class="form-field">
+                <label for="prof-phone">Mobile Number</label>
+                <input id="prof-phone" type="tel" />
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="prof-city">City / Emirate</label>
+                  <input id="prof-city" type="text" autocomplete="address-level2" />
+                </div>
+                <div class="form-field">
+                  <label for="prof-street">Street</label>
+                  <input id="prof-street" type="text" autocomplete="address-line1" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="prof-flat-house">Flat / House No.</label>
+                <input id="prof-flat-house" type="text" autocomplete="address-line2" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:fit-content;">Save Changes</button>
+            </form>
+          </div>
+
+          <!-- Addresses Tab -->
+          <div class="account-panel account-tab-panel" data-panel="addresses" hidden>
+            <h2 style="font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-4);">Saved Delivery Addresses</h2>
+            <div id="addresses-grid" class="address-grid"></div>
+
+            <h3 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-3);">Add New Address</h3>
+            <form id="address-form" class="form-grid">
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="addr-label">Label</label>
+                  <input id="addr-label" type="text" required placeholder="Home / Office" />
+                </div>
+                <div class="form-field">
+                  <label for="addr-city">City / Emirate</label>
+                  <input id="addr-city" type="text" required placeholder="Sharjah" />
+                </div>
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="addr-area">Area / District</label>
+                  <input id="addr-area" type="text" required placeholder="Al Majaz" />
+                </div>
+                <div class="form-field">
+                  <label for="addr-street">Building / Street / Flat</label>
+                  <input id="addr-street" type="text" required placeholder="Tower B, Apt 402" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="addr-notes">Delivery Instructions</label>
+                <input id="addr-notes" type="text" placeholder="Leave at reception / Call on arrival" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:fit-content;">Save Address</button>
+            </form>
+          </div>
+
+          <!-- Wishlist Tab -->
+          <div class="account-panel account-tab-panel" data-panel="wishlist" hidden>
+            <h2 style="font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-4);">Your Wishlist</h2>
+            <div id="wishlist-grid" class="products-grid"></div>
+          </div>
+
+          <!-- Orders Tab -->
+          <div class="account-panel account-tab-panel" data-panel="orders" hidden>
+            <h2 style="font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-4);">Previous Orders</h2>
+            <div id="orders-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/src/js/pages/account.js"></script>
+  </body>
+</html>
